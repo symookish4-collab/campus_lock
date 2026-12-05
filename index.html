@@ -1,0 +1,2931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lock — JKUAT (Juja)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff2e63'/%3E%3Cstop offset='55%25' stop-color='%23b5179e'/%3E%3Cstop offset='100%25' stop-color='%234361ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23120b1d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M23 28v-7a9 9 0 0 1 18 0v7' fill='none' stroke='%23f72585' stroke-width='4.5' stroke-linecap='round'/%3E%3Crect x='17' y='27' width='30' height='23' rx='6' fill='url(%23g)'/%3E%3Cpath d='M32 43.5c-4.5-3.1-7-5.4-7-8.1a3.7 3.7 0 0 1 7-1.6 3.7 3.7 0 0 1 7 1.6c0 2.7-2.5 5-7 8.1z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --surface: #14141b;
+      --surface-2: #1d1d27;
+      --border: #2a2a38;
+      --text: #f5f5fa;
+      --muted: #a1a1b5;
+      --accent: #ff2e63;
+      --accent-2: #b5179e;
+      --online: #3b82f6;
+      --ig-peer-bubble: #262633;
+      --ig-my-bubble: linear-gradient(135deg, #ff2e63, #833ab4);
+    }
+
+    body.light {
+      --bg: #f6f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef0f6;
+      --border: #dcdce8;
+      --text: #121218;
+      --muted: #5c5c70;
+      --ig-peer-bubble: #efefef;
+      --ig-my-bubble: linear-gradient(135deg, #ff2e63, #833ab4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 12px 72px;
+    }
+
+    header.topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .admin-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    h2, h3 { margin: 0 0 8px; font-size: 16px; }
+    p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pw-wrap input {
+      margin-bottom: 0;
+      padding-right: 64px;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .otp-input {
+      text-align: center;
+      letter-spacing: 0.35em;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+    }
+
+    button.pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    button.mutual-pill {
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      background: rgba(255, 46, 99, 0.16);
+      border: 1px solid rgba(255, 46, 99, 0.45);
+      color: var(--text);
+    }
+
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .hidden { display: none !important; }
+
+    .status-banner {
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .status-banner.err {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .status-banner.ok {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .vibe-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .vibe-chip {
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .vibe-chip.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(255, 46, 99, 0.14);
+    }
+
+    .stories-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-bubble {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 68px;
+      flex-shrink: 0;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .story-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), #4361ee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-ring.add-ring {
+      background: var(--surface-2);
+      border: 1.5px dashed var(--accent);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .story-thumb {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--surface);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .story-label {
+      width: 100%;
+      font-size: 11px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--muted);
+    }
+
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-box-wrap input {
+      margin-bottom: 0;
+      padding-right: 36px;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+
+    .user-list {
+      margin-top: 10px;
+      max-height: 440px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notif-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .notif-row:hover {
+      background: var(--surface-2);
+    }
+
+    .notif-row.unread {
+      background: rgba(255, 46, 99, 0.08);
+    }
+
+    .user-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .avatar-sm-wrap {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .avatar-sm-wrap .avatar-img,
+    .avatar-sm-wrap .avatar-fallback {
+      width: 36px;
+      height: 36px;
+      font-size: 14px;
+    }
+
+    .avatar-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 24px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .avatar-img, .avatar-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .online-dot {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--online);
+      border: 2px solid var(--surface);
+    }
+
+    .user-meta { min-width: 0; }
+    .user-handle {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .post-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .post-author-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .song-pill {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(255, 46, 99, 0.12);
+      border: 1px solid rgba(255, 46, 99, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    .post-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 8px 0;
+      display: block;
+    }
+
+    .preview-box {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .comment-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .ig-inbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 6px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .ig-inbox-row:hover {
+      background: var(--surface-2);
+    }
+
+    .ig-dm-window {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .ig-dm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ig-dm-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ig-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .ig-icon-btn:hover {
+      background: var(--surface-2);
+    }
+
+    .ig-dm-peer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .ig-dm-messages {
+      height: 350px;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg);
+    }
+
+    .ig-dm-profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 14px 10px 18px;
+      margin-bottom: 10px;
+    }
+
+    .ig-dm-profile-card .avatar-img,
+    .ig-dm-profile-card .avatar-fallback {
+      width: 64px;
+      height: 64px;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .ig-dm-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 80%;
+      margin-top: 2px;
+    }
+
+    .ig-dm-row.group-start {
+      margin-top: 10px;
+    }
+
+    .ig-dm-row.mine {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .ig-dm-row.theirs {
+      align-self: flex-start;
+    }
+
+    .ig-dm-mini-slot {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .ig-dm-mini-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .ig-dm-bubble-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ig-dm-row.mine .ig-dm-bubble-col {
+      align-items: flex-end;
+    }
+
+    .ig-dm-bubble {
+      padding: 9px 14px;
+      border-radius: 20px;
+      font-size: 13.5px;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .ig-dm-row.mine .ig-dm-bubble {
+      background: var(--ig-my-bubble);
+      color: #ffffff;
+      border-bottom-right-radius: 6px;
+    }
+
+    .ig-dm-row.theirs .ig-dm-bubble {
+      background: var(--ig-peer-bubble);
+      color: var(--text);
+      border-bottom-left-radius: 6px;
+    }
+
+    .ig-dm-meta {
+      font-size: 10px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .ig-dm-composer {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .ig-dm-pill-box {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 6px 4px 14px;
+    }
+
+    .ig-dm-pill-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .ig-dm-pill-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      margin: 0;
+      padding: 6px 8px 6px 0;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .ig-dm-send {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .ig-dm-send:hover {
+      background: rgba(255, 46, 99, 0.12);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .profile-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .grid-posts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .grid-posts img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span>CAMPUS LOCK</span>
+        <span class="brand-badge">JKUAT · Juja</span>
+        <span id="admin-badge" class="admin-badge hidden">ADMIN</span>
+      </div>
+      <div class="top-actions">
+        <button id="theme-btn" type="button" class="pill">Theme</button>
+        <button id="logout-btn" type="button" class="pill hidden">Logout</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner">Connecting to Campus Lock...</div>
+
+    <!-- AUTH VIEW -->
+    <section id="auth-view" class="card">
+      <div id="auth-mode-switch" style="display:flex;gap:8px;margin-bottom:12px;">
+        <button id="show-login-btn" type="button" class="primary">Login</button>
+        <button id="show-signup-btn" type="button">Sign Up</button>
+      </div>
+
+      <!-- STEP 1A: LOGIN -->
+      <form id="login-form">
+        <h3>Sign In</h3>
+        <p>Enter your registered phone number and password. We will send a 6-digit verification code.</p>
+        <label for="login-phone">Phone Number</label>
+        <input id="login-phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" required />
+        <label for="login-password">Password</label>
+        <div class="pw-wrap">
+          <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+          <button type="button" class="pw-toggle" data-pw-target="login-password">Show</button>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <button id="open-forgot-btn" type="button" class="link-btn">Forgot Password?</button>
+        </div>
+        <button id="login-submit-btn" type="submit" class="primary" style="width:100%;">Send Verification Code</button>
+      </form>
+
+      <!-- STEP 1B: SIGN UP -->
+      <form id="signup-form" class="hidden">
+        <h3>Create Campus Account</h3>
+        <p>Each phone number and <strong>@username</strong> can only be registered once. Minimum 8-character password required.</p>
+        <div class="grid-2">
+          <div>
+            <label for="su-name">Full Name</label>
+            <input id="su-name" type="text" placeholder="Your full name" autocomplete="name" required />
+          </div>
+          <div>
+            <label for="su-username">Username (@handle)</label>
+            <input id="su-username" type="text" placeholder="e.g. wanjiku_k" autocomplete="username" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="su-phone">Phone Number</label>
+            <input id="su-phone" type="tel" placeholder="Your phone number" autocomplete="tel" required />
+          </div>
+          <div>
+            <label for="su-password">Password (8+ chars)</label>
+            <div class="pw-wrap">
+              <input id="su-password" type="password" minlength="8" placeholder="Create a strong password" autocomplete="new-password" required />
+              <button type="button" class="pw-toggle" data-pw-target="su-password">Show</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="su-gender">Gender</label>
+            <select id="su-gender">
+              <option value="boy">Boy</option>
+              <option value="girl">Girl</option>
+            </select>
+          </div>
+          <div>
+            <label for="su-campus">Campus</label>
+            <input id="su-campus" type="text" value="JKUAT (Juja)" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="su-course">Course</label>
+            <input id="su-course" type="text" placeholder="Your course" />
+          </div>
+          <div>
+            <label for="su-hostel">Hostel / Area</label>
+            <input id="su-hostel" type="text" placeholder="Hostel or area in Juja" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="su-year">Year</label>
+            <input id="su-year" type="text" placeholder="Year (e.g. 2)" />
+          </div>
+          <div>
+            <label for="su-age">Age</label>
+            <input id="su-age" type="number" min="16" max="99" placeholder="Age" />
+          </div>
+        </div>
+        <label for="su-vibe">Current Vibe / Hangout</label>
+        <input id="su-vibe" type="text" placeholder="What are you up to?" />
+        <div class="vibe-chips" data-target-input="su-vibe">
+          <button type="button" class="vibe-chip" data-vibe="Coffee at Juja Mall">Coffee at Juja Mall</button>
+          <button type="button" class="vibe-chip" data-vibe="Library Study Session">Library Study</button>
+          <button type="button" class="vibe-chip" data-vibe="Evening Walk">Evening Walk</button>
+          <button type="button" class="vibe-chip" data-vibe="Movie / Series">Movie / Series</button>
+        </div>
+        <label for="su-bio">Short Bio</label>
+        <textarea id="su-bio" rows="2" placeholder="Write a short bio..."></textarea>
+        <button id="signup-submit-btn" type="submit" class="primary" style="width:100%;">Register &amp; Send Code</button>
+      </form>
+
+      <!-- FORGOT PASSWORD: STEP 1 -->
+      <form id="forgot-request-form" class="hidden">
+        <h3>Reset Forgotten Password</h3>
+        <p>Enter your registered phone number to receive a 6-digit password reset code.</p>
+        <label for="fp-phone">Registered Phone Number</label>
+        <input id="fp-phone" type="tel" placeholder="e.g. 07XXXXXXXX" autocomplete="tel" required />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="fp-send-btn" type="submit" class="primary" style="flex:1;">Send Reset Code</button>
+          <button id="fp-back-login-btn" type="button">Back to Login</button>
+        </div>
+      </form>
+
+      <!-- FORGOT PASSWORD: STEP 2 -->
+      <form id="forgot-reset-form" class="hidden">
+        <h3>Set New Password</h3>
+        <p id="fp-reset-info">Enter the 6-digit code and your new password (minimum 8 characters).</p>
+        <label for="fp-code">6-Digit Reset Code</label>
+        <input
+          id="fp-code"
+          class="otp-input"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          placeholder="000000"
+          autocomplete="one-time-code"
+          required
+        />
+        <label for="fp-new-password">New Password (8+ chars)</label>
+        <div class="pw-wrap">
+          <input id="fp-new-password" type="password" minlength="8" placeholder="Enter new password" autocomplete="new-password" required />
+          <button type="button" class="pw-toggle" data-pw-target="fp-new-password">Show</button>
+        </div>
+        <label for="fp-confirm-password">Confirm New Password</label>
+        <div class="pw-wrap">
+          <input id="fp-confirm-password" type="password" minlength="8" placeholder="Re-enter new password" autocomplete="new-password" required />
+          <button type="button" class="pw-toggle" data-pw-target="fp-confirm-password">Show</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="fp-save-btn" type="submit" class="primary" style="flex:1;">Change Password</button>
+          <button id="fp-resend-btn" type="button">Resend Code</button>
+          <button id="fp-cancel-reset-btn" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <!-- STEP 2: 6-DIGIT VERIFICATION CODE -->
+      <form id="otp-form" class="hidden">
+        <h3>Verify Authentication Code</h3>
+        <p id="otp-target-info">Enter the 6-digit code sent to your phone number.</p>
+        <label for="otp-code">6-Digit Code</label>
+        <input
+          id="otp-code"
+          class="otp-input"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          placeholder="000000"
+          autocomplete="one-time-code"
+          required
+        />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="otp-verify-btn" type="submit" class="primary" style="flex:1;">Verify Code</button>
+          <button id="otp-resend-btn" type="button">Resend Code</button>
+          <button id="otp-cancel-btn" type="button">Back</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- MAIN APP VIEW -->
+    <main id="app-view" class="hidden">
+      <div class="card" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong id="me-display">@student</strong>
+          <div id="me-sub" style="font-size:12px;color:var(--muted);">JKUAT (Juja)</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="reset-passed-btn" type="button" class="pill hidden">Show Passed</button>
+          <button id="refresh-now-btn" type="button" class="pill">Refresh Now</button>
+        </div>
+      </div>
+
+      <!-- STORIES STRIP -->
+      <div id="stories-strip" class="stories-strip"></div>
+
+      <!-- STORY CREATOR PANEL -->
+      <section id="story-creator-card" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <h3 style="margin:0;">Post a 24h Story</h3>
+          <button id="close-story-creator-btn" type="button" class="pill">Cancel</button>
+        </div>
+        <form id="story-form">
+          <label for="story-file">Upload Story Photo</label>
+          <input id="story-file" type="file" accept="image/*" />
+          <label for="story-img">Or Paste Story Image URL</label>
+          <input id="story-img" type="url" placeholder="https://..." />
+          <label for="story-caption">Story Caption (Optional)</label>
+          <input id="story-caption" type="text" placeholder="e.g. Gate A sunset vibe" />
+          <img id="story-preview" alt="Story preview" class="preview-box hidden" />
+          <button id="story-submit-btn" type="submit" class="primary" style="width:100%;">Publish Story</button>
+        </form>
+      </section>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="people">Home</button>
+        <button type="button" class="tab-btn" data-tab="feed">Feed</button>
+        <button type="button" class="tab-btn" data-tab="messages">Messages<span id="msg-badge-wrap"> (<span id="msg-thread-count">0</span>)</span></button>
+        <button type="button" class="tab-btn" data-tab="notifs">Alerts<span id="notif-badge-wrap"> (<span id="notif-count">0</span>)</span></button>
+        <button type="button" class="tab-btn" data-tab="profile">Profile</button>
+      </div>
+
+      <!-- HOME / PEOPLE & USERNAME SEARCH -->
+      <section id="tab-people" class="card">
+        <h3>Home · Campus Usernames</h3>
+        <p>Showing other students by <strong>@username</strong>. Blue dot = online now.</p>
+
+        <div class="search-box-wrap">
+          <input
+            id="ig-search-input"
+            type="search"
+            placeholder="Search @username, campus, course, hostel, vibe..."
+            autocomplete="off"
+          />
+          <button id="ig-search-clear" type="button" class="clear-btn hidden" aria-label="Clear search">✕</button>
+        </div>
+
+        <div id="ig-search-results" class="user-list"></div>
+      </section>
+
+      <!-- FEED & POST CREATOR -->
+      <section id="tab-feed" class="card hidden">
+        <h3>Create a Post</h3>
+        <p>Share a photo from your device or URL with a filter and vibe tag.</p>
+        <form id="post-form">
+          <label for="post-file">Upload Photo (Camera / Gallery)</label>
+          <input id="post-file" type="file" accept="image/*" />
+
+          <label for="post-img">Or Paste Image URL</label>
+          <input id="post-img" type="url" placeholder="https://..." />
+
+          <img id="post-preview" alt="Post preview" class="preview-box hidden" />
+
+          <div class="grid-2">
+            <div>
+              <label for="post-filter">Filter</label>
+              <select id="post-filter">
+                <option value="">Normal</option>
+                <option value="contrast(1.15) saturate(1.3)">Vivid</option>
+                <option value="sepia(0.25) saturate(1.2)">Warm</option>
+                <option value="grayscale(1) contrast(1.1)">B&amp;W</option>
+                <option value="brightness(0.9) contrast(1.25) saturate(0.85)">Moody</option>
+              </select>
+            </div>
+            <div>
+              <label for="post-song">Track / Vibe Tag (Optional)</label>
+              <input id="post-song" type="text" placeholder="e.g. Juja Sunset Vibe" />
+            </div>
+          </div>
+
+          <label for="post-caption">Caption</label>
+          <input id="post-caption" type="text" placeholder="What's the vibe around JKUAT?" />
+          <button id="post-submit-btn" type="submit" class="primary" style="width:100%;">Share Post</button>
+        </form>
+
+        <div id="feed-list" style="margin-top:16px;"></div>
+      </section>
+
+      <!-- IG DIRECT MESSAGE INBOX + DM CHAT WINDOW -->
+      <section id="tab-messages" class="card hidden">
+        <div id="threads-list-view">
+          <h3>Messages</h3>
+          <p>Tap a conversation to open your message window.</p>
+          <div id="threads-list"></div>
+        </div>
+
+        <div id="chat-room-view" class="hidden">
+          <div class="ig-dm-window">
+            <div class="ig-dm-header">
+              <div class="ig-dm-header-left">
+                <button id="chat-back-btn" type="button" class="ig-icon-btn" aria-label="Back to inbox">←</button>
+                <div class="ig-dm-peer" id="chat-peer-profile-trigger">
+                  <div class="avatar-sm-wrap" id="chat-peer-avatar">
+                    <div class="avatar-fallback">U</div>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="user-handle" id="chat-with-handle">@username</div>
+                    <div class="user-sub" id="chat-with-status">Active now</div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="ig-icon-btn" id="chat-view-profile-btn" title="View profile" aria-label="View profile">ⓘ</button>
+            </div>
+
+            <div id="chat-messages" class="ig-dm-messages"></div>
+
+            <form id="chat-form" class="ig-dm-composer">
+              <div class="ig-dm-pill-box">
+                <input id="chat-input" type="text" placeholder="Message..." autocomplete="off" required />
+                <button type="submit" class="ig-dm-send">Send</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="tab-notifs" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">Notifications</h3>
+          <button id="mark-read-btn" type="button" class="pill">Mark All Read</button>
+        </div>
+        <p>Tap an alert to go straight to the chat or feed.</p>
+        <div id="notifs-list"></div>
+      </section>
+
+      <!-- PROFILE & EDITOR -->
+      <section id="tab-profile" class="card hidden">
+        <h3>Your Profile</h3>
+        <div class="profile-summary">
+          <div id="pf-avatar-lg" class="avatar-lg">S</div>
+          <div style="min-width:0;flex:1;">
+            <div id="pf-summary-handle" style="font-weight:800;font-size:15px;">@student</div>
+            <div id="pf-summary-name" style="font-size:13px;color:var(--muted);">Student</div>
+            <div id="pf-summary-meta" style="font-size:12px;color:var(--muted);margin-top:2px;">JKUAT (Juja)</div>
+            <div id="pf-summary-stats" style="font-size:12px;margin-top:6px;font-weight:600;">0 Posts · 0 Locks</div>
+          </div>
+        </div>
+
+        <form id="profile-form">
+          <div class="grid-2">
+            <div>
+              <label for="pf-name">Full Name</label>
+              <input id="pf-name" type="text" required />
+            </div>
+            <div>
+              <label for="pf-username">Username (@handle)</label>
+              <input id="pf-username" type="text" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="pf-campus">Campus</label>
+              <input id="pf-campus" type="text" required />
+            </div>
+            <div>
+              <label for="pf-course">Course</label>
+              <input id="pf-course" type="text" placeholder="e.g. BSc Computer Science" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="pf-hostel">Hostel / Area</label>
+              <input id="pf-hostel" type="text" placeholder="e.g. Gate A / Juja" />
+            </div>
+            <div>
+              <label for="pf-year">Year of Study</label>
+              <input id="pf-year" type="text" placeholder="e.g. 2" />
+            </div>
+          </div>
+
+          <label for="pf-vibe">Current Vibe / Hangout</label>
+          <input id="pf-vibe" type="text" placeholder="e.g. Coffee at Juja Mall" />
+          <div class="vibe-chips" data-target-input="pf-vibe">
+            <button type="button" class="vibe-chip" data-vibe="Coffee at Juja Mall">Coffee at Juja Mall</button>
+            <button type="button" class="vibe-chip" data-vibe="Library Study Session">Library Study</button>
+            <button type="button" class="vibe-chip" data-vibe="Evening Walk">Evening Walk</button>
+            <button type="button" class="vibe-chip" data-vibe="Movie / Series">Movie / Series</button>
+          </div>
+
+          <label for="pf-pic-file">Upload Profile Picture</label>
+          <input id="pf-pic-file" type="file" accept="image/*" />
+
+          <label for="pf-pic">Or Profile Photo URL</label>
+          <input id="pf-pic" type="url" placeholder="https://..." />
+
+          <label for="pf-bio">Bio</label>
+          <textarea id="pf-bio" rows="2"></textarea>
+
+          <button id="profile-save-btn" type="submit" class="primary" style="width:100%;">Save Profile</button>
+        </form>
+
+        <h3 style="margin-top:18px;">Your Posts</h3>
+        <div id="my-posts-grid" class="grid-posts"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- USER PROFILE & LOCK MODAL -->
+  <div id="user-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="modal-username" style="margin:0;">@username</h3>
+        <button id="close-modal-btn" type="button" class="pill">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- STORY VIEWER MODAL -->
+  <div id="story-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="story-modal-title" style="margin:0;">@story_user</h3>
+        <div style="display:flex;gap:6px;">
+          <button id="delete-story-btn" type="button" class="pill danger hidden">Delete Story</button>
+          <button id="close-story-modal-btn" type="button" class="pill">Close</button>
+        </div>
+      </div>
+      <img id="story-modal-img" alt="Story" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px;border:1px solid var(--border);" />
+      <div id="story-modal-caption" style="font-size:13px;margin-top:8px;"></div>
+      <div id="story-modal-meta" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+      <div id="story-reactions-row" style="display:flex;gap:8px;margin-top:10px;">
+        <button type="button" class="pill" data-react="🔥">🔥 Fire</button>
+        <button type="button" class="pill" data-react="💘">💘 Crush</button>
+        <button type="button" class="pill" data-react="😂">😂 Haha</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const THEME_KEY = 'campuslock_theme';
+      const PASSED_KEY = 'campuslock_passed_ids';
+      const READ_THREAD_KEY = 'campuslock_read_threads';
+
+      function readJsonStorage(key, fallback) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || '');
+          return parsed ?? fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      const state = {
+        meId: '',
+        csrfToken: '',
+        pendingAuth: null,
+        pendingReset: null,
+        me: null,
+        users: [],
+        posts: [],
+        stories: [],
+        matches: [],
+        notifs: [],
+        passedIds: Array.isArray(readJsonStorage(PASSED_KEY, [])) ? readJsonStorage(PASSED_KEY, []) : [],
+        readThreads: readJsonStorage(READ_THREAD_KEY, {}),
+        messagesBadgeViewed: false,
+        notifsBadgeViewed: false,
+        activeMatchId: null,
+        activePeerId: null,
+        activeStoryId: null,
+        searchQuery: '',
+        draftPostImage: '',
+        draftAvatarImage: '',
+        draftStoryImage: ''
+      };
+
+      window.APP_STATE = state;
+
+      const bannerEl = document.getElementById('status-banner');
+      const authView = document.getElementById('auth-view');
+      const appView = document.getElementById('app-view');
+      const logoutBtn = document.getElementById('logout-btn');
+      const adminBadge = document.getElementById('admin-badge');
+      const themeBtn = document.getElementById('theme-btn');
+      const userModal = document.getElementById('user-modal');
+      const storyModal = document.getElementById('story-modal');
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatTime(ms) {
+        if (!ms) return '';
+        try {
+          return new Date(Number(ms)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function setBanner(msg, type = '') {
+        bannerEl.textContent = msg;
+        bannerEl.className = 'status-banner' + (type ? ' ' + type : '');
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          document.body.classList.add('light');
+          localStorage.setItem(THEME_KEY, 'light');
+          themeBtn.textContent = 'Dark Mode';
+        } else {
+          document.body.classList.remove('light');
+          localStorage.setItem(THEME_KEY, 'dark');
+          themeBtn.textContent = 'Light Mode';
+        }
+      }
+
+      applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+      themeBtn.addEventListener('click', () => {
+        const next = document.body.classList.contains('light') ? 'dark' : 'light';
+        applyTheme(next);
+        if (state.meId) {
+          apiPost('update_user', { mode: next }).catch(() => {});
+        }
+      });
+
+      document.querySelectorAll('.pw-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-pw-target');
+          const inp = document.getElementById(targetId);
+          if (!inp) return;
+          const isHidden = inp.type === 'password';
+          inp.type = isHidden ? 'text' : 'password';
+          btn.textContent = isHidden ? 'Hide' : 'Show';
+        });
+      });
+
+      document.querySelectorAll('.vibe-chips').forEach(group => {
+        const inputId = group.getAttribute('data-target-input');
+        const targetInp = document.getElementById(inputId);
+        group.querySelectorAll('.vibe-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const val = chip.getAttribute('data-vibe') || '';
+            if (targetInp) targetInp.value = val;
+            group.querySelectorAll('.vibe-chip').forEach(c => c.classList.toggle('active', c === chip));
+          });
+        });
+      });
+
+      function isRealUser(u) {
+        if (!u || !u.id) return false;
+        const id = String(u.id).toLowerCase();
+        const uname = String(u.username || '').toLowerCase();
+        const name = String(u.name || '').toLowerCase();
+        const blockedPrefixes = ['ai_', 'bot_', 'demo_', 'seed_', 'sample_', 'fake_'];
+        if (blockedPrefixes.some(p => id.startsWith(p) || uname.startsWith(p))) {
+          return false;
+        }
+        if (uname === 'ai' || uname === 'bot' || uname === 'demo' || name.includes('[ai]') || name.includes('ai bot')) {
+          return false;
+        }
+        return true;
+      }
+
+      function isMutualLock(user) {
+        if (!user || !state.me) return false;
+        const myLocks = Array.isArray(state.me.locks) ? state.me.locks : [];
+        const theirLocks = Array.isArray(user.locks) ? user.locks : [];
+        return myLocks.includes(user.id) && theirLocks.includes(state.me.id);
+      }
+
+      function isAdmin() {
+        return Boolean(state.me && state.me.isAdmin);
+      }
+
+      function parseJsonSafe(rawText, status) {
+        const cleaned = String(rawText || '').trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch (_) {
+          const plainSnippet = cleaned
+            .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+            .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 220);
+          throw new Error(
+            plainSnippet
+              ? `HTTP ${status} from api.php: ${plainSnippet}`
+              : `HTTP ${status} from api.php with empty response body.`
+          );
+        }
+      }
+
+      async function apiGet(action, params = {}) {
+        const qs = new URLSearchParams({ action, ...params, _t: String(Date.now()) });
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const res = await fetch(`api.php?${qs.toString()}`, {
+            cache: 'no-store',
+            credentials: 'same-origin',
+            signal: controller.signal
+          });
+          const rawText = await res.text();
+          const data = parseJsonSafe(rawText, res.status);
+          if (data.csrfToken) state.csrfToken = data.csrfToken;
+          if (!res.ok || data.error) {
+            throw new Error(data.error || `Request failed (${res.status})`);
+          }
+          return data;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error('Request timed out after 8s — check api.php.');
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function apiPost(action, payload = {}) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const headers = { 'Content-Type': 'application/json' };
+          if (state.csrfToken) headers['X-CSRF-Token'] = state.csrfToken;
+
+          const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, {
+            method: 'POST',
+            headers,
+            credentials: 'same-origin',
+            signal: controller.signal,
+            body: JSON.stringify(payload)
+          });
+          const rawText = await res.text();
+          const data = parseJsonSafe(rawText, res.status);
+          if (data.csrfToken) state.csrfToken = data.csrfToken;
+          if (!res.ok || data.error) {
+            throw new Error(data.error || `Request failed (${res.status})`);
+          }
+          return data;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error('Request timed out after 8s — check api.php.');
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function compressImageFile(file, maxWidth = 900, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith('image/')) {
+            reject(new Error('Please select a valid image file.'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+              const w = Math.max(1, Math.round((img.width || maxWidth) * scale));
+              const h = Math.max(1, Math.round((img.height || maxWidth) * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => reject(new Error('Could not load selected image.'));
+            img.src = String(reader.result || '');
+          };
+          reader.onerror = () => reject(new Error('Failed to read image file.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function updateTabBadges() {
+        const myLocks = (state.me && Array.isArray(state.me.locks)) ? state.me.locks : [];
+        const unlockedThreads = state.matches.filter(m => {
+          const otherId = String(m.a) === String(state.meId) ? m.b : m.a;
+          return myLocks.includes(otherId);
+        });
+        const msgBadgeWrap = document.getElementById('msg-badge-wrap');
+        document.getElementById('msg-thread-count').textContent = String(unlockedThreads.length);
+        msgBadgeWrap.classList.toggle('hidden', state.messagesBadgeViewed || unlockedThreads.length === 0);
+
+        const unreadNotifs = state.notifs.filter(n => !n.read).length;
+        const notifBadgeWrap = document.getElementById('notif-badge-wrap');
+        document.getElementById('notif-count').textContent = String(unreadNotifs);
+        notifBadgeWrap.classList.toggle('hidden', state.notifsBadgeViewed || unreadNotifs === 0);
+      }
+
+      function switchTab(targetTab) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === targetTab);
+        });
+        ['people', 'feed', 'messages', 'notifs', 'profile'].forEach(name => {
+          document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== targetTab);
+        });
+
+        if (targetTab === 'messages') {
+          state.messagesBadgeViewed = true;
+          updateTabBadges();
+        } else if (targetTab === 'notifs') {
+          state.notifsBadgeViewed = true;
+          updateTabBadges();
+          if (state.meId && state.notifs.some(n => !n.read)) {
+            apiPost('mark_notifs_read', {})
+              .then(() => {
+                state.notifs.forEach(n => { n.read = true; });
+                renderNotifs();
+                updateTabBadges();
+              })
+              .catch(() => {});
+          }
+        }
+      }
+
+      function showView(viewName) {
+        authView.classList.toggle('hidden', viewName !== 'auth');
+        appView.classList.toggle('hidden', viewName !== 'app');
+        logoutBtn.classList.toggle('hidden', !state.meId);
+        adminBadge.classList.toggle('hidden', !(state.meId && isAdmin()));
+      }
+
+      const authModeSwitch = document.getElementById('auth-mode-switch');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const otpForm = document.getElementById('otp-form');
+      const forgotRequestForm = document.getElementById('forgot-request-form');
+      const forgotResetForm = document.getElementById('forgot-reset-form');
+      const showLoginBtn = document.getElementById('show-login-btn');
+      const showSignupBtn = document.getElementById('show-signup-btn');
+
+      function hideAllAuthForms() {
+        loginForm.classList.add('hidden');
+        signupForm.classList.add('hidden');
+        otpForm.classList.add('hidden');
+        forgotRequestForm.classList.add('hidden');
+        forgotResetForm.classList.add('hidden');
+      }
+
+      function enterAuthMode(mode) {
+        state.pendingAuth = null;
+        state.pendingReset = null;
+        hideAllAuthForms();
+        authModeSwitch.classList.remove('hidden');
+        document.getElementById('otp-code').value = '';
+        if (mode === 'signup') {
+          signupForm.classList.remove('hidden');
+          showSignupBtn.classList.add('primary');
+          showLoginBtn.classList.remove('primary');
+        } else {
+          loginForm.classList.remove('hidden');
+          showLoginBtn.classList.add('primary');
+          showSignupBtn.classList.remove('primary');
+        }
+      }
+
+      function enterOtpStep(challengeId, phone, purpose) {
+        state.pendingAuth = { challengeId, phone, purpose };
+        authModeSwitch.classList.add('hidden');
+        hideAllAuthForms();
+        otpForm.classList.remove('hidden');
+        document.getElementById('otp-code').value = '';
+        document.getElementById('otp-target-info').textContent =
+          `Enter the 6-digit authentication code sent to ${phone} (${purpose === 'signup' ? 'registration' : 'login'}).`;
+        document.getElementById('otp-code').focus();
+      }
+
+      function enterForgotRequest() {
+        state.pendingAuth = null;
+        state.pendingReset = null;
+        authModeSwitch.classList.add('hidden');
+        hideAllAuthForms();
+        forgotRequestForm.classList.remove('hidden');
+        document.getElementById('fp-phone').focus();
+      }
+
+      function enterForgotReset(challengeId, phone) {
+        state.pendingReset = { challengeId, phone };
+        authModeSwitch.classList.add('hidden');
+        hideAllAuthForms();
+        forgotResetForm.classList.remove('hidden');
+        document.getElementById('fp-code').value = '';
+        document.getElementById('fp-new-password').value = '';
+        document.getElementById('fp-confirm-password').value = '';
+        document.getElementById('fp-reset-info').textContent =
+          `Enter the 6-digit code sent to ${phone} and choose a new password (8+ chars).`;
+        document.getElementById('fp-code').focus();
+      }
+
+      showLoginBtn.addEventListener('click', () => enterAuthMode('login'));
+      showSignupBtn.addEventListener('click', () => enterAuthMode('signup'));
+      document.getElementById('open-forgot-btn').addEventListener('click', enterForgotRequest);
+      document.getElementById('fp-back-login-btn').addEventListener('click', () => enterAuthMode('login'));
+      document.getElementById('fp-cancel-reset-btn').addEventListener('click', () => enterAuthMode('login'));
+
+      document.getElementById('otp-cancel-btn').addEventListener('click', () => {
+        const purpose = state.pendingAuth && state.pendingAuth.purpose === 'signup' ? 'signup' : 'login';
+        enterAuthMode(purpose);
+      });
+
+      function normalizeUsername(raw) {
+        return String(raw || '').trim().toLowerCase().replace(/^@+/, '');
+      }
+
+      function normalizePhone(raw) {
+        return String(raw || '').trim().replace(/[\s\-()]/g, '');
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const phone = normalizePhone(document.getElementById('login-phone').value);
+        const password = document.getElementById('login-password').value;
+        if (!phone || !password) return;
+
+        const btn = document.getElementById('login-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Sending Code...';
+        try {
+          setBanner('Checking credentials and sending verification code...');
+          const res = await apiPost('request_login_code', { phone, password });
+          enterOtpStep(res.challengeId, phone, 'login');
+          const codeHint = res.debugCode ? ` Verification code: ${res.debugCode}` : '';
+          setBanner((res.message || `6-digit code sent to ${phone}.`) + codeHint, 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Verification Code';
+        }
+      });
+
+      signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = normalizeUsername(document.getElementById('su-username').value);
+        const phone = normalizePhone(document.getElementById('su-phone').value);
+        const password = document.getElementById('su-password').value;
+
+        if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+          setBanner('Username must be 3–24 characters using lowercase letters, numbers, or underscores.', 'err');
+          return;
+        }
+        if (password.length < 8) {
+          setBanner('Password must be at least 8 characters long.', 'err');
+          return;
+        }
+
+        const btn = document.getElementById('signup-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Sending Code...';
+        try {
+          setBanner('Validating unique credentials and sending verification code...');
+          const payload = {
+            name: document.getElementById('su-name').value.trim(),
+            username,
+            phone,
+            password,
+            gender: document.getElementById('su-gender').value,
+            campus: document.getElementById('su-campus').value.trim(),
+            course: document.getElementById('su-course').value.trim(),
+            hostel: document.getElementById('su-hostel').value.trim(),
+            year: document.getElementById('su-year').value.trim(),
+            age: Number(document.getElementById('su-age').value || 0),
+            vibe: document.getElementById('su-vibe').value.trim(),
+            bio: document.getElementById('su-bio').value.trim()
+          };
+          const res = await apiPost('request_signup_code', payload);
+          enterOtpStep(res.challengeId, phone, 'signup');
+          const codeHint = res.debugCode ? ` Verification code: ${res.debugCode}` : '';
+          setBanner((res.message || `6-digit code sent to ${phone}.`) + codeHint, 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Register & Send Code';
+        }
+      });
+
+      forgotRequestForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const phone = normalizePhone(document.getElementById('fp-phone').value);
+        if (!phone) return;
+
+        const btn = document.getElementById('fp-send-btn');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        try {
+          const res = await apiPost('request_reset_code', { phone });
+          enterForgotReset(res.challengeId, phone);
+          const codeHint = res.debugCode ? ` Reset code: ${res.debugCode}` : '';
+          setBanner((res.message || `Reset code sent to ${phone}.`) + codeHint, 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Reset Code';
+        }
+      });
+
+      forgotResetForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.pendingReset) return;
+        const code = document.getElementById('fp-code').value.trim();
+        const newPassword = document.getElementById('fp-new-password').value;
+        const confirmPassword = document.getElementById('fp-confirm-password').value;
+
+        if (!/^[0-9]{6}$/.test(code)) {
+          setBanner('Enter a valid 6-digit reset code.', 'err');
+          return;
+        }
+        if (newPassword.length < 8) {
+          setBanner('New password must be at least 8 characters long.', 'err');
+          return;
+        }
+        if (newPassword !== confirmPassword) {
+          setBanner('New password and confirmation do not match.', 'err');
+          return;
+        }
+
+        const btn = document.getElementById('fp-save-btn');
+        btn.disabled = true;
+        btn.textContent = 'Updating...';
+        try {
+          const res = await apiPost('reset_password', {
+            challengeId: state.pendingReset.challengeId,
+            code,
+            newPassword
+          });
+          document.getElementById('login-phone').value = state.pendingReset.phone;
+          document.getElementById('login-password').value = '';
+          enterAuthMode('login');
+          setBanner(res.message || 'Password changed. Log in with your new password.', 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Change Password';
+        }
+      });
+
+      document.getElementById('fp-resend-btn').addEventListener('click', async () => {
+        if (!state.pendingReset) return;
+        const btn = document.getElementById('fp-resend-btn');
+        btn.disabled = true;
+        try {
+          const res = await apiPost('resend_code', {
+            challengeId: state.pendingReset.challengeId,
+            purpose: 'reset'
+          });
+          state.pendingReset.challengeId = res.challengeId;
+          const codeHint = res.debugCode ? ` Reset code: ${res.debugCode}` : '';
+          setBanner((res.message || 'New reset code sent.') + codeHint, 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      otpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.pendingAuth) return;
+        const code = document.getElementById('otp-code').value.trim();
+        if (!/^[0-9]{6}$/.test(code)) {
+          setBanner('Enter a valid 6-digit code.', 'err');
+          return;
+        }
+
+        const btn = document.getElementById('otp-verify-btn');
+        btn.disabled = true;
+        btn.textContent = 'Verifying...';
+        try {
+          const res = await apiPost('verify_code', {
+            challengeId: state.pendingAuth.challengeId,
+            purpose: state.pendingAuth.purpose,
+            code
+          });
+          state.meId = res.user.id;
+          state.me = res.user;
+          state.pendingAuth = null;
+          state.activeMatchId = null;
+          state.activePeerId = null;
+          state.messagesBadgeViewed = false;
+          state.notifsBadgeViewed = false;
+          document.getElementById('login-form').reset();
+          document.getElementById('signup-form').reset();
+          document.getElementById('otp-form').reset();
+          await bootstrapAll();
+          switchTab('people');
+          showView('app');
+          setBanner(`Verified and signed in as @${res.user.username}${res.user.isAdmin ? ' (Administrator)' : ''}`, 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Verify Code';
+        }
+      });
+
+      document.getElementById('otp-resend-btn').addEventListener('click', async () => {
+        if (!state.pendingAuth) return;
+        const btn = document.getElementById('otp-resend-btn');
+        btn.disabled = true;
+        try {
+          const res = await apiPost('resend_code', {
+            challengeId: state.pendingAuth.challengeId,
+            purpose: state.pendingAuth.purpose
+          });
+          state.pendingAuth.challengeId = res.challengeId;
+          const codeHint = res.debugCode ? ` Verification code: ${res.debugCode}` : '';
+          setBanner((res.message || 'New 6-digit code sent.') + codeHint, 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        try {
+          await apiPost('logout', {});
+        } catch (_) {}
+        state.meId = '';
+        state.me = null;
+        state.activeMatchId = null;
+        state.activePeerId = null;
+        enterAuthMode('login');
+        showView('auth');
+        setBanner('Signed out.');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      const storyCreatorCard = document.getElementById('story-creator-card');
+      const storyFileInput = document.getElementById('story-file');
+      const storyImgInput = document.getElementById('story-img');
+      const storyPreviewEl = document.getElementById('story-preview');
+
+      function updateStoryPreview() {
+        const src = state.draftStoryImage || storyImgInput.value.trim();
+        if (src) {
+          storyPreviewEl.src = src;
+          storyPreviewEl.classList.remove('hidden');
+        } else {
+          storyPreviewEl.classList.add('hidden');
+        }
+      }
+
+      storyFileInput.addEventListener('change', async () => {
+        const file = storyFileInput.files && storyFileInput.files[0];
+        if (!file) return;
+        try {
+          state.draftStoryImage = await compressImageFile(file, 900, 0.78);
+          storyImgInput.value = '';
+          updateStoryPreview();
+        } catch (err) {
+          setBanner(err.message, 'err');
+        }
+      });
+
+      storyImgInput.addEventListener('input', () => {
+        if (storyImgInput.value.trim()) {
+          state.draftStoryImage = '';
+          storyFileInput.value = '';
+        }
+        updateStoryPreview();
+      });
+
+      document.getElementById('close-story-creator-btn').addEventListener('click', () => {
+        storyCreatorCard.classList.add('hidden');
+      });
+
+      document.getElementById('story-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const img = state.draftStoryImage || storyImgInput.value.trim();
+        const caption = document.getElementById('story-caption').value.trim();
+        if (!img || !state.meId) {
+          setBanner('Select a photo or enter a story image URL.', 'err');
+          return;
+        }
+        const btn = document.getElementById('story-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Posting Story...';
+        try {
+          await apiPost('add_story', { img, caption });
+          document.getElementById('story-form').reset();
+          state.draftStoryImage = '';
+          updateStoryPreview();
+          storyCreatorCard.classList.add('hidden');
+          await bootstrapAll();
+          setBanner('Story posted! Visible for 24 hours.', 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Publish Story';
+        }
+      });
+
+      function openStoryModal(storyId) {
+        const s = state.stories.find(item => String(item.id) === String(storyId));
+        if (!s) return;
+        state.activeStoryId = s.id;
+        const byId = Object.fromEntries(state.users.map(u => [u.id, u]));
+        const author = byId[s.user] || { username: 'student' };
+        const isMine = String(s.user) === String(state.meId);
+        const canDelete = isMine || isAdmin();
+
+        document.getElementById('story-modal-title').textContent = `@${author.username}`;
+        document.getElementById('story-modal-img').src = s.img;
+        document.getElementById('story-modal-caption').textContent = s.caption || '';
+        const viewersCount = Array.isArray(s.viewers) ? s.viewers.length : 0;
+        document.getElementById('story-modal-meta').textContent = isMine
+          ? `Your story · ${viewersCount} view${viewersCount === 1 ? '' : 's'}`
+          : `Posted by @${author.username}`;
+
+        document.getElementById('delete-story-btn').classList.toggle('hidden', !canDelete);
+        document.getElementById('story-reactions-row').classList.toggle('hidden', isMine);
+        storyModal.classList.remove('hidden');
+
+        if (!isMine && state.meId) {
+          apiPost('view_story', { storyId: s.id }).catch(() => {});
+        }
+      }
+
+      document.getElementById('close-story-modal-btn').addEventListener('click', () => {
+        storyModal.classList.add('hidden');
+        state.activeStoryId = null;
+      });
+
+      storyModal.addEventListener('click', (e) => {
+        if (e.target === storyModal) {
+          storyModal.classList.add('hidden');
+          state.activeStoryId = null;
+        }
+      });
+
+      document.querySelectorAll('#story-reactions-row button[data-react]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!state.activeStoryId || !state.meId) return;
+          const emoji = btn.getAttribute('data-react') || '🔥';
+          try {
+            await apiPost('react_story', { storyId: state.activeStoryId, emoji });
+            setBanner(`Sent ${emoji} reaction!`, 'ok');
+          } catch (err) {
+            setBanner(err.message, 'err');
+          }
+        });
+      });
+
+      document.getElementById('delete-story-btn').addEventListener('click', async () => {
+        if (!state.activeStoryId || !state.meId) return;
+        const delBtn = document.getElementById('delete-story-btn');
+        delBtn.disabled = true;
+        try {
+          await apiPost('delete_story', { storyId: state.activeStoryId });
+          storyModal.classList.add('hidden');
+          state.activeStoryId = null;
+          await bootstrapAll();
+          setBanner('Story deleted.', 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          delBtn.disabled = false;
+        }
+      });
+
+      function renderStoriesStrip() {
+        const strip = document.getElementById('stories-strip');
+        if (!state.meId) return;
+        const byId = Object.fromEntries(state.users.map(u => [u.id, u]));
+
+        const addTile = `
+          <div class="story-bubble" id="open-story-creator-tile">
+            <div class="story-ring add-ring">+</div>
+            <div class="story-label">Add Story</div>
+          </div>
+        `;
+
+        const storyTiles = state.stories.map(s => {
+          const author = byId[s.user] || { username: 'student', pic: '' };
+          const isMine = String(s.user) === String(state.meId);
+          const thumbContent = s.img
+            ? `<img src="${esc(s.img)}" alt="Story" class="story-thumb" />`
+            : `<div class="story-thumb">${esc((author.username || 'S').charAt(0).toUpperCase())}</div>`;
+
+          return `
+            <div class="story-bubble" data-open-story="${esc(s.id)}">
+              <div class="story-ring">${thumbContent}</div>
+              <div class="story-label">${isMine ? 'Your Story' : `@${esc(author.username)}`}</div>
+            </div>
+          `;
+        }).join('');
+
+        strip.innerHTML = addTile + storyTiles;
+
+        document.getElementById('open-story-creator-tile').addEventListener('click', () => {
+          storyCreatorCard.classList.toggle('hidden');
+        });
+
+        strip.querySelectorAll('[data-open-story]').forEach(el => {
+          el.addEventListener('click', () => openStoryModal(el.getAttribute('data-open-story')));
+        });
+      }
+
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        userModal.classList.add('hidden');
+      });
+      userModal.addEventListener('click', (e) => {
+        if (e.target === userModal) userModal.classList.add('hidden');
+      });
+
+      function passUser(targetId) {
+        if (!state.passedIds.includes(targetId)) {
+          state.passedIds.push(targetId);
+          localStorage.setItem(PASSED_KEY, JSON.stringify(state.passedIds));
+        }
+        renderUsers();
+        setBanner('Passed on user — hidden from home list.');
+      }
+
+      document.getElementById('reset-passed-btn').addEventListener('click', () => {
+        state.passedIds = [];
+        localStorage.removeItem(PASSED_KEY);
+        renderUsers();
+        setBanner('Restored passed users.', 'ok');
+      });
+
+      async function handleAdminDeleteAccount(targetId, username) {
+        if (!isAdmin() || !targetId || String(targetId) === String(state.meId)) return;
+        const confirmed = window.confirm(
+          `Permanently delete @${username}'s account and all their posts, stories, and messages? This cannot be undone.`
+        );
+        if (!confirmed) return;
+
+        const res = await apiPost('admin_delete_user', { targetId });
+        if (String(state.activePeerId) === String(targetId)) {
+          state.activeMatchId = null;
+          state.activePeerId = null;
+          chatRoomView.classList.add('hidden');
+          threadsListView.classList.remove('hidden');
+        }
+        userModal.classList.add('hidden');
+        await bootstrapAll();
+        setBanner(`Account @${res.deletedUsername || username} deleted.`, 'ok');
+      }
+
+      async function handleLockAction(targetId) {
+        const res = await apiPost('lock_user', { targetId });
+        state.messagesBadgeViewed = false;
+        await bootstrapAll();
+        if (res.locked === false) {
+          setBanner(`Unlocked @${res.targetUsername}.`);
+        } else if (res.matched) {
+          setBanner(`💘 Mutual Lock with @${res.targetUsername}! Direct message unlocked.`, 'ok');
+        } else {
+          setBanner(`🔒 Locked @${res.targetUsername}! Direct message unlocked.`, 'ok');
+        }
+        if (!userModal.classList.contains('hidden')) {
+          openUserModal(targetId);
+        }
+      }
+
+      function openUserModal(userId) {
+        const u = state.users.find(item => String(item.id) === String(userId));
+        if (!u) return;
+        const myLocks = (state.me && Array.isArray(state.me.locks)) ? state.me.locks : [];
+        const locked = myLocks.includes(u.id);
+        const mutual = isMutualLock(u);
+        const canAdminDelete = isAdmin() && String(u.id) !== String(state.meId);
+        const userPosts = state.posts.filter(p => String(p.user) === String(u.id));
+        const initial = esc((u.username || 'U').charAt(0).toUpperCase());
+
+        document.getElementById('modal-username').textContent = `@${u.username}`;
+        document.getElementById('modal-body').innerHTML = `
+          <div class="profile-summary" style="margin-bottom:12px;">
+            ${u.pic
+              ? `<img src="${esc(u.pic)}" alt="@${esc(u.username)}" class="avatar-lg" />`
+              : `<div class="avatar-lg">${initial}</div>`
+            }
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:800;font-size:15px;">@${esc(u.username)} ${mutual ? '<span style="color:var(--accent);font-size:12px;">· 💘 Mutual</span>' : ''}</div>
+              <div style="font-size:12px;color:var(--muted);">${[esc(u.campus), esc(u.course), u.year ? `Yr ${esc(u.year)}` : ''].filter(Boolean).join(' · ')}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${u.hostel ? `Hostel: ${esc(u.hostel)} · ` : ''}${u.isOnline ? '🔵 Online' : 'Offline'}</div>
+            </div>
+          </div>
+          <p style="color:var(--text);"><strong>Vibe:</strong> ${esc(u.vibe || 'Just Vibing')}</p>
+          ${u.bio ? `<p>${esc(u.bio)}</p>` : ''}
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <button type="button" class="${locked ? '' : 'primary'}" id="modal-lock-btn" style="flex:1;">
+              ${locked ? 'Unlock' : '🔒 Lock'}
+            </button>
+            ${locked ? `<button type="button" id="modal-msg-btn" style="flex:1;">💬 Message</button>` : ''}
+            ${canAdminDelete ? `<button type="button" class="danger" id="modal-admin-del-btn" style="flex-basis:100%;">Delete Account (Admin)</button>` : ''}
+          </div>
+          ${userPosts.length ? `
+            <div style="margin-top:12px;font-size:12px;font-weight:700;">Posts (${userPosts.length})</div>
+            <div class="grid-posts">
+              ${userPosts.slice(0, 6).map(p => `<img src="${esc(p.img)}" alt="User post" style="filter:${esc(p.filter || 'none')};" />`).join('')}
+            </div>
+          ` : ''}
+        `;
+
+        userModal.classList.remove('hidden');
+
+        document.getElementById('modal-lock-btn').addEventListener('click', async (e) => {
+          const btn = e.currentTarget;
+          btn.disabled = true;
+          try {
+            await handleLockAction(u.id);
+          } catch (err) {
+            btn.disabled = false;
+            setBanner(err.message, 'err');
+          }
+        });
+
+        const msgBtn = document.getElementById('modal-msg-btn');
+        if (msgBtn) {
+          msgBtn.addEventListener('click', () => {
+            const thread = state.matches.find(m =>
+              (String(m.a) === String(state.meId) && String(m.b) === String(u.id)) ||
+              (String(m.b) === String(state.meId) && String(m.a) === String(u.id))
+            );
+            userModal.classList.add('hidden');
+            switchTab('messages');
+            if (thread) openChatRoom(Number(thread.id));
+          });
+        }
+
+        const adminDelBtn = document.getElementById('modal-admin-del-btn');
+        if (adminDelBtn) {
+          adminDelBtn.addEventListener('click', async () => {
+            adminDelBtn.disabled = true;
+            try {
+              await handleAdminDeleteAccount(u.id, u.username);
+            } catch (err) {
+              adminDelBtn.disabled = false;
+              setBanner(err.message, 'err');
+            }
+          });
+        }
+      }
+
+      const searchInput = document.getElementById('ig-search-input');
+      const searchClear = document.getElementById('ig-search-clear');
+      const searchResults = document.getElementById('ig-search-results');
+      const resetPassedBtn = document.getElementById('reset-passed-btn');
+
+      searchInput.addEventListener('input', () => {
+        state.searchQuery = searchInput.value;
+        searchClear.classList.toggle('hidden', !state.searchQuery);
+        renderUsers();
+      });
+
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        searchClear.classList.add('hidden');
+        renderUsers();
+        searchInput.focus();
+      });
+
+      function renderUsers() {
+        const q = state.searchQuery.trim().toLowerCase().replace(/^@/, '');
+        const myLocks = (state.me && Array.isArray(state.me.locks)) ? state.me.locks : [];
+        const adminMode = isAdmin();
+        resetPassedBtn.classList.toggle('hidden', state.passedIds.length === 0);
+
+        const list = state.users
+          .filter(u => isRealUser(u) && String(u.id) !== String(state.meId))
+          .filter(u => !state.passedIds.includes(u.id))
+          .filter(u => {
+            if (!q) return true;
+            const hay = [
+              u.username || '',
+              u.campus || '',
+              u.course || '',
+              u.hostel || '',
+              u.vibe || ''
+            ].join(' ').toLowerCase();
+            return hay.includes(q);
+          });
+
+        if (!list.length) {
+          searchResults.innerHTML = `<div style="padding:16px;text-align:center;color:var(--muted);font-size:13px;">No other usernames found${q ? ` for "${esc(state.searchQuery)}"` : ''}.</div>`;
+          return;
+        }
+
+        searchResults.innerHTML = list.map(u => {
+          const locked = myLocks.includes(u.id);
+          const mutual = isMutualLock(u);
+          const initial = esc((u.username || 'U').charAt(0).toUpperCase());
+          const avatarMedia = u.pic
+            ? `<img src="${esc(u.pic)}" alt="@${esc(u.username)}" class="avatar-img" />`
+            : `<div class="avatar-fallback">${initial}</div>`;
+          const blueDot = u.isOnline ? `<span class="online-dot" title="Online"></span>` : '';
+          const statusText = u.isOnline ? 'Online' : 'Offline';
+
+          return `
+            <div class="user-row">
+              <div class="user-left" data-view-user="${esc(u.id)}">
+                <div class="avatar-wrap">
+                  ${avatarMedia}
+                  ${blueDot}
+                </div>
+                <div class="user-meta">
+                  <div class="user-handle">@${esc(u.username)} ${mutual ? '<span class="mutual-pill">💘 Mutual</span>' : ''}</div>
+                  <div class="user-sub">${[esc(u.campus), esc(u.course), esc(u.hostel), u.vibe ? `Vibe: ${esc(u.vibe)}` : '', statusText].filter(Boolean).join(' • ')}</div>
+                </div>
+              </div>
+              <div class="row-actions">
+                ${!locked ? `<button type="button" class="pill" data-pass-target="${esc(u.id)}">Pass</button>` : ''}
+                <button
+                  type="button"
+                  class="pill ${locked ? '' : 'primary'}"
+                  data-lock-target="${esc(u.id)}"
+                >${locked ? '🔒 Locked' : 'Lock'}</button>
+                ${adminMode ? `<button type="button" class="pill danger" data-admin-del-user="${esc(u.id)}" data-admin-del-username="${esc(u.username)}">Delete</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        searchResults.querySelectorAll('[data-view-user]').forEach(el => {
+          el.addEventListener('click', () => openUserModal(el.getAttribute('data-view-user')));
+        });
+
+        searchResults.querySelectorAll('button[data-pass-target]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            passUser(btn.getAttribute('data-pass-target'));
+          });
+        });
+
+        searchResults.querySelectorAll('button[data-lock-target]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const targetId = btn.getAttribute('data-lock-target');
+            btn.disabled = true;
+            btn.textContent = '...';
+            try {
+              await handleLockAction(targetId);
+            } catch (err) {
+              btn.disabled = false;
+              btn.textContent = 'Lock';
+              setBanner(err.message, 'err');
+            }
+          });
+        });
+
+        searchResults.querySelectorAll('button[data-admin-del-user]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const targetId = btn.getAttribute('data-admin-del-user');
+            const username = btn.getAttribute('data-admin-del-username') || 'user';
+            btn.disabled = true;
+            try {
+              await handleAdminDeleteAccount(targetId, username);
+            } catch (err) {
+              btn.disabled = false;
+              setBanner(err.message, 'err');
+            }
+          });
+        });
+      }
+
+      const postFileInput = document.getElementById('post-file');
+      const postImgInput = document.getElementById('post-img');
+      const postFilterSelect = document.getElementById('post-filter');
+      const postPreviewEl = document.getElementById('post-preview');
+
+      function updatePostPreview() {
+        const src = state.draftPostImage || postImgInput.value.trim();
+        if (src) {
+          postPreviewEl.src = src;
+          postPreviewEl.style.filter = postFilterSelect.value || 'none';
+          postPreviewEl.classList.remove('hidden');
+        } else {
+          postPreviewEl.classList.add('hidden');
+        }
+      }
+
+      postFileInput.addEventListener('change', async () => {
+        const file = postFileInput.files && postFileInput.files[0];
+        if (!file) return;
+        try {
+          state.draftPostImage = await compressImageFile(file, 900, 0.78);
+          postImgInput.value = '';
+          updatePostPreview();
+        } catch (err) {
+          setBanner(err.message, 'err');
+        }
+      });
+
+      postImgInput.addEventListener('input', () => {
+        if (postImgInput.value.trim()) {
+          state.draftPostImage = '';
+          postFileInput.value = '';
+        }
+        updatePostPreview();
+      });
+
+      postFilterSelect.addEventListener('change', updatePostPreview);
+
+      document.getElementById('post-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const img = state.draftPostImage || postImgInput.value.trim();
+        const caption = document.getElementById('post-caption').value.trim();
+        const song = document.getElementById('post-song').value.trim();
+        const filter = postFilterSelect.value;
+
+        if (!img) {
+          setBanner('Choose a photo or paste an image URL first.', 'err');
+          return;
+        }
+        if (!state.meId) return;
+
+        const submitBtn = document.getElementById('post-submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sharing...';
+        try {
+          await apiPost('create_post', { img, caption, song, filter });
+          document.getElementById('post-form').reset();
+          state.draftPostImage = '';
+          updatePostPreview();
+          await bootstrapAll();
+          setBanner('Post shared to campus feed!', 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Share Post';
+        }
+      });
+
+      async function deletePost(postId) {
+        if (!postId || !state.meId) return;
+        try {
+          await apiPost('delete_post', { postId });
+          await bootstrapAll();
+          setBanner('Post deleted.', 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        }
+      }
+
+      function renderFeed() {
+        const feedEl = document.getElementById('feed-list');
+        if (!state.posts.length) {
+          feedEl.innerHTML = `<p style="text-align:center;">No posts yet. Share the first campus update.</p>`;
+          return;
+        }
+        const byId = Object.fromEntries(state.users.map(u => [u.id, u]));
+        const myLocks = (state.me && Array.isArray(state.me.locks)) ? state.me.locks : [];
+        const adminMode = isAdmin();
+
+        feedEl.innerHTML = state.posts.map(p => {
+          const author = byId[p.user] || { id: p.user, username: 'student', campus: '' };
+          const isMe = String(p.user) === String(state.meId);
+          const locked = myLocks.includes(p.user);
+          const liked = Array.isArray(p.likes) && p.likes.includes(state.meId);
+          const commentsHtml = (Array.isArray(p.comments) ? p.comments : [])
+            .map(c => `<div class="comment-line"><strong>@${esc(c.user)}</strong>: ${esc(c.text)}</div>`)
+            .join('');
+
+          return `
+            <div class="post-card">
+              <div class="post-header">
+                <button type="button" class="post-author-link" data-view-user="${esc(p.user)}">
+                  @${esc(author.username)} <span style="font-weight:400;color:var(--muted);">· ${esc(author.campus || '')}</span>
+                </button>
+                <div class="row-actions">
+                  ${!isMe ? `<button type="button" class="pill ${locked ? '' : 'primary'}" data-lock-target="${esc(p.user)}">${locked ? '🔒 Locked' : 'Lock'}</button>` : ''}
+                  ${(isMe || adminMode) ? `<button type="button" class="pill danger" data-del-post="${esc(p.id)}">Delete</button>` : ''}
+                </div>
+              </div>
+              ${p.song ? `<div class="song-pill">♪ ${esc(p.song)}</div>` : ''}
+              ${p.caption ? `<div style="margin-top:6px;font-size:14px;">${esc(p.caption)}</div>` : ''}
+              ${p.img ? `<img src="${esc(p.img)}" alt="Post image" class="post-img" style="filter:${esc(p.filter || 'none')};" />` : ''}
+              <div class="post-actions">
+                <button type="button" class="pill ${liked ? 'primary' : ''}" data-like-id="${esc(p.id)}">♥ ${(p.likes || []).length}</button>
+              </div>
+              ${commentsHtml}
+              <form data-comment-id="${esc(p.id)}" style="display:flex;gap:6px;margin-top:8px;">
+                <input type="text" placeholder="Add a comment..." style="margin-bottom:0;padding:7px 10px;font-size:12px;" required />
+                <button type="submit" class="pill">Post</button>
+              </form>
+            </div>
+          `;
+        }).join('');
+
+        feedEl.querySelectorAll('[data-view-user]').forEach(el => {
+          el.addEventListener('click', () => openUserModal(el.getAttribute('data-view-user')));
+        });
+
+        feedEl.querySelectorAll('button[data-del-post]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            await deletePost(btn.getAttribute('data-del-post'));
+          });
+        });
+
+        feedEl.querySelectorAll('button[data-lock-target]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const targetId = btn.getAttribute('data-lock-target');
+            btn.disabled = true;
+            try {
+              await handleLockAction(targetId);
+            } catch (err) {
+              btn.disabled = false;
+              setBanner(err.message, 'err');
+            }
+          });
+        });
+
+        feedEl.querySelectorAll('button[data-like-id]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            try {
+              await apiPost('toggle_like', { postId: btn.getAttribute('data-like-id') });
+              await bootstrapAll();
+            } catch (err) {
+              setBanner(err.message, 'err');
+            }
+          });
+        });
+
+        feedEl.querySelectorAll('form[data-comment-id]').forEach(form => {
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const inp = form.querySelector('input');
+            const text = inp.value.trim();
+            if (!text) return;
+            try {
+              await apiPost('add_comment', { postId: form.getAttribute('data-comment-id'), text });
+              inp.value = '';
+              await bootstrapAll();
+            } catch (err) {
+              setBanner(err.message, 'err');
+            }
+          });
+        });
+      }
+
+      const threadsListView = document.getElementById('threads-list-view');
+      const chatRoomView = document.getElementById('chat-room-view');
+      const chatBackBtn = document.getElementById('chat-back-btn');
+
+      chatBackBtn.addEventListener('click', () => {
+        state.activeMatchId = null;
+        state.activePeerId = null;
+        chatRoomView.classList.add('hidden');
+        threadsListView.classList.remove('hidden');
+      });
+
+      document.getElementById('chat-peer-profile-trigger').addEventListener('click', () => {
+        if (state.activePeerId) openUserModal(state.activePeerId);
+      });
+
+      document.getElementById('chat-view-profile-btn').addEventListener('click', () => {
+        if (state.activePeerId) openUserModal(state.activePeerId);
+      });
+
+      function markThreadRead(thread) {
+        if (!thread || !Array.isArray(thread.messages) || !thread.messages.length) return;
+        const lastTime = Number(thread.messages[thread.messages.length - 1].time || Date.now());
+        state.readThreads[String(thread.id)] = lastTime;
+        localStorage.setItem(READ_THREAD_KEY, JSON.stringify(state.readThreads));
+      }
+
+      function openChatRoom(matchId) {
+        state.activeMatchId = Number(matchId);
+        state.messagesBadgeViewed = true;
+        const found = state.matches.find(m => Number(m.id) === state.activeMatchId);
+        if (found) markThreadRead(found);
+        threadsListView.classList.add('hidden');
+        chatRoomView.classList.remove('hidden');
+        renderMessages();
+        updateTabBadges();
+        const chatInp = document.getElementById('chat-input');
+        if (chatInp) chatInp.focus();
+      }
+
+      function renderMessages() {
+        const listEl = document.getElementById('threads-list');
+        const msgBox = document.getElementById('chat-messages');
+        const handleEl = document.getElementById('chat-with-handle');
+        const statusEl = document.getElementById('chat-with-status');
+        const peerAvatarEl = document.getElementById('chat-peer-avatar');
+
+        const myLocks = (state.me && Array.isArray(state.me.locks)) ? state.me.locks : [];
+        const unlockedThreads = state.matches.filter(m => {
+          const otherId = String(m.a) === String(state.meId) ? m.b : m.a;
+          return myLocks.includes(otherId);
+        });
+
+        const byId = Object.fromEntries(state.users.map(u => [u.id, u]));
+
+        if (!unlockedThreads.length) {
+          listEl.innerHTML = `<p>No messages yet. Lock someone on Home to unlock direct messaging.</p>`;
+          chatRoomView.classList.add('hidden');
+          threadsListView.classList.remove('hidden');
+          return;
+        }
+
+        listEl.innerHTML = unlockedThreads.map(m => {
+          const otherId = String(m.a) === String(state.meId) ? m.b : m.a;
+          const other = byId[otherId] || { username: 'student', pic: '', isOnline: false };
+          const initial = esc((other.username || 'U').charAt(0).toUpperCase());
+          const avatarMedia = other.pic
+            ? `<img src="${esc(other.pic)}" alt="@${esc(other.username)}" class="avatar-img" />`
+            : `<div class="avatar-fallback">${initial}</div>`;
+          const blueDot = other.isOnline ? `<span class="online-dot"></span>` : '';
+          const msgs = Array.isArray(m.messages) ? m.messages : [];
+          const lastMsg = msgs.length ? msgs[msgs.length - 1] : null;
+          const timeLabel = lastMsg && lastMsg.time ? formatTime(lastMsg.time) : '';
+          const previewText = lastMsg
+            ? `${String(lastMsg.from) === String(state.meId) ? 'You: ' : ''}${lastMsg.text}`
+            : 'Tap to send a message';
+
+          return `
+            <div class="ig-inbox-row" data-open-thread="${m.id}">
+              <div class="user-left">
+                <div class="avatar-wrap">
+                  ${avatarMedia}
+                  ${blueDot}
+                </div>
+                <div class="user-meta">
+                  <div class="user-handle">@${esc(other.username)}</div>
+                  <div class="user-sub">${esc(previewText)}${timeLabel ? ` · ${esc(timeLabel)}` : ''}</div>
+                </div>
+              </div>
+              <span style="font-size:16px;color:var(--muted);">›</span>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-open-thread]').forEach(el => {
+          el.addEventListener('click', () => openChatRoom(el.getAttribute('data-open-thread')));
+        });
+
+        if (state.activeMatchId) {
+          const active = unlockedThreads.find(m => Number(m.id) === Number(state.activeMatchId));
+          if (!active) {
+            state.activeMatchId = null;
+            state.activePeerId = null;
+            chatRoomView.classList.add('hidden');
+            threadsListView.classList.remove('hidden');
+            return;
+          }
+          markThreadRead(active);
+          const otherId = String(active.a) === String(state.meId) ? active.b : active.a;
+          state.activePeerId = otherId;
+          const other = byId[otherId] || { username: 'student', pic: '', isOnline: false, campus: 'JKUAT (Juja)' };
+          const initial = esc((other.username || 'U').charAt(0).toUpperCase());
+
+          peerAvatarEl.innerHTML = `
+            ${other.pic
+              ? `<img src="${esc(other.pic)}" alt="@${esc(other.username)}" class="avatar-img" />`
+              : `<div class="avatar-fallback">${initial}</div>`
+            }
+            ${other.isOnline ? `<span class="online-dot"></span>` : ''}
+          `;
+          handleEl.textContent = `@${other.username}`;
+          statusEl.textContent = other.isOnline ? 'Active now' : 'Offline';
+
+          const introCard = `
+            <div class="ig-dm-profile-card">
+              ${other.pic
+                ? `<img src="${esc(other.pic)}" alt="@${esc(other.username)}" class="avatar-img" />`
+                : `<div class="avatar-fallback">${initial}</div>`
+              }
+              <div style="font-weight:700;font-size:15px;">@${esc(other.username)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${esc(other.campus || 'JKUAT (Juja)')} · Campus Lock</div>
+              <button type="button" class="pill" id="dm-intro-profile-btn">View Profile</button>
+            </div>
+          `;
+
+          const msgs = Array.isArray(active.messages) ? active.messages : [];
+          const bubblesHtml = msgs.length
+            ? msgs.map((item, idx) => {
+                const mine = String(item.from) === String(state.meId);
+                const prev = idx > 0 ? msgs[idx - 1] : null;
+                const next = idx < msgs.length - 1 ? msgs[idx + 1] : null;
+                const isGroupStart = !prev || String(prev.from) !== String(item.from);
+                const isGroupEnd = !next || String(next.from) !== String(item.from);
+                const isLastOverall = idx === msgs.length - 1;
+                const tStr = formatTime(item.time);
+
+                const avatarSlot = !mine
+                  ? `<div class="ig-dm-mini-slot">${
+                      isGroupEnd
+                        ? (other.pic
+                            ? `<img src="${esc(other.pic)}" alt="" class="ig-dm-mini-avatar" />`
+                            : `<div class="ig-dm-mini-avatar">${initial}</div>`)
+                        : ''
+                    }</div>`
+                  : '';
+
+                const metaLine = isLastOverall
+                  ? `<div class="ig-dm-meta">${mine ? 'Seen' : ''}${mine && tStr ? ' · ' : ''}${esc(tStr)}</div>`
+                  : (isGroupEnd && tStr ? `<div class="ig-dm-meta">${esc(tStr)}</div>` : '');
+
+                return `
+                  <div class="ig-dm-row ${mine ? 'mine' : 'theirs'} ${isGroupStart ? 'group-start' : ''}">
+                    ${avatarSlot}
+                    <div class="ig-dm-bubble-col">
+                      <div class="ig-dm-bubble">${esc(item.text)}</div>
+                      ${metaLine}
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            : `<div style="text-align:center;color:var(--muted);font-size:12px;">Say hi to @${esc(other.username)} 👋</div>`;
+
+          msgBox.innerHTML = introCard + bubblesHtml;
+          const introBtn = document.getElementById('dm-intro-profile-btn');
+          if (introBtn) {
+            introBtn.addEventListener('click', () => openUserModal(otherId));
+          }
+          msgBox.scrollTop = msgBox.scrollHeight;
+        }
+      }
+
+      document.getElementById('chat-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chat-input');
+        const text = inp.value.trim();
+        if (!text || !state.activeMatchId || !state.meId) return;
+        try {
+          await apiPost('send_message', { matchId: state.activeMatchId, text });
+          inp.value = '';
+          await bootstrapAll();
+        } catch (err) {
+          setBanner(err.message, 'err');
+        }
+      });
+
+      function navigateFromNotif(notif) {
+        const text = String(notif.text || '');
+        const handleMatch = text.match(/@([a-zA-Z0-9_]+)/);
+        const mentionedHandle = handleMatch ? handleMatch[1].toLowerCase() : '';
+        const targetUser = mentionedHandle
+          ? state.users.find(u => String(u.username || '').toLowerCase() === mentionedHandle)
+          : null;
+
+        if (targetUser) {
+          const thread = state.matches.find(m =>
+            (String(m.a) === String(state.meId) && String(m.b) === String(targetUser.id)) ||
+            (String(m.b) === String(state.meId) && String(m.a) === String(targetUser.id))
+          );
+          if (thread) {
+            switchTab('messages');
+            openChatRoom(Number(thread.id));
+            return;
+          }
+          switchTab('people');
+          openUserModal(targetUser.id);
+          return;
+        }
+
+        if (text.includes('liked') || text.includes('commented') || text.includes('reacted')) {
+          switchTab('feed');
+          return;
+        }
+
+        switchTab('people');
+      }
+
+      function renderNotifs() {
+        const listEl = document.getElementById('notifs-list');
+        if (!state.notifs.length) {
+          listEl.innerHTML = `<p>No alerts yet.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = state.notifs.map(n => `
+          <div class="notif-row ${n.read ? '' : 'unread'}" data-notif-id="${n.id}">
+            <div style="font-size:13px;font-weight:${n.read ? '400' : '700'};flex:1;">
+              ${esc(n.text)}
+              ${n.time ? `<div style="font-size:11px;color:var(--muted);">${esc(formatTime(n.time))}</div>` : ''}
+            </div>
+            <span style="font-size:16px;color:var(--muted);">›</span>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.notif-row[data-notif-id]').forEach(row => {
+          row.addEventListener('click', async () => {
+            const nid = Number(row.getAttribute('data-notif-id'));
+            const notif = state.notifs.find(item => Number(item.id) === nid);
+            if (!notif) return;
+            try {
+              if (!notif.read && state.meId) {
+                await apiPost('mark_notif_read', { notifId: nid });
+                notif.read = true;
+              }
+              await bootstrapAll();
+              navigateFromNotif(notif);
+            } catch (err) {
+              setBanner(err.message, 'err');
+            }
+          });
+        });
+      }
+
+      document.getElementById('mark-read-btn').addEventListener('click', async () => {
+        if (!state.meId) return;
+        try {
+          await apiPost('mark_notifs_read', {});
+          state.notifs.forEach(n => { n.read = true; });
+          state.notifsBadgeViewed = true;
+          renderNotifs();
+          updateTabBadges();
+          await bootstrapAll();
+        } catch (err) {
+          setBanner(err.message, 'err');
+        }
+      });
+
+      const pfPicFile = document.getElementById('pf-pic-file');
+      const pfPicInput = document.getElementById('pf-pic');
+
+      pfPicFile.addEventListener('change', async () => {
+        const file = pfPicFile.files && pfPicFile.files[0];
+        if (!file) return;
+        try {
+          state.draftAvatarImage = await compressImageFile(file, 500, 0.8);
+          pfPicInput.value = '';
+          const lg = document.getElementById('pf-avatar-lg');
+          lg.innerHTML = `<img src="${state.draftAvatarImage}" alt="Avatar preview" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+        } catch (err) {
+          setBanner(err.message, 'err');
+        }
+      });
+
+      document.getElementById('profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.meId) return;
+        const picVal = state.draftAvatarImage || pfPicInput.value.trim();
+        const saveBtn = document.getElementById('profile-save-btn');
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+        try {
+          await apiPost('update_user', {
+            name: document.getElementById('pf-name').value.trim(),
+            username: normalizeUsername(document.getElementById('pf-username').value),
+            campus: document.getElementById('pf-campus').value.trim(),
+            course: document.getElementById('pf-course').value.trim(),
+            hostel: document.getElementById('pf-hostel').value.trim(),
+            year: document.getElementById('pf-year').value.trim(),
+            vibe: document.getElementById('pf-vibe').value.trim(),
+            pic: picVal,
+            bio: document.getElementById('pf-bio').value.trim()
+          });
+          state.draftAvatarImage = '';
+          pfPicFile.value = '';
+          await bootstrapAll();
+          setBanner('Profile updated!', 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Profile';
+        }
+      });
+
+      function syncMeUI() {
+        const me = state.users.find(u => String(u.id) === String(state.meId)) || state.me;
+        state.me = me || null;
+        if (!me) return;
+
+        adminBadge.classList.toggle('hidden', !isAdmin());
+        document.getElementById('me-display').textContent = `@${me.username}`;
+        document.getElementById('me-sub').textContent = `${me.campus} · ${me.vibe || 'Just Vibing'}`;
+
+        document.getElementById('pf-summary-handle').textContent = `@${me.username}`;
+        document.getElementById('pf-summary-name').textContent = me.name || 'Student';
+        document.getElementById('pf-summary-meta').textContent = [me.campus, me.course, me.hostel].filter(Boolean).join(' · ') || 'JKUAT (Juja)';
+        const myPosts = state.posts.filter(p => String(p.user) === String(me.id));
+        const myLocksCount = Array.isArray(me.locks) ? me.locks.length : 0;
+        document.getElementById('pf-summary-stats').textContent = `${myPosts.length} Posts · ${myLocksCount} Locks`;
+
+        const lg = document.getElementById('pf-avatar-lg');
+        if (state.draftAvatarImage) {
+          lg.innerHTML = `<img src="${state.draftAvatarImage}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+        } else if (me.pic) {
+          lg.innerHTML = `<img src="${esc(me.pic)}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+        } else {
+          lg.textContent = (me.username || 'U').charAt(0).toUpperCase();
+        }
+
+        document.getElementById('my-posts-grid').innerHTML = myPosts.length
+          ? myPosts.map(p => `<img src="${esc(p.img)}" alt="My post" style="filter:${esc(p.filter || 'none')};" />`).join('')
+          : `<p style="grid-column:1 / -1;margin:0;">No posts yet. Go to Feed to share your first post.</p>`;
+
+        if (document.activeElement !== document.getElementById('pf-name')) {
+          document.getElementById('pf-name').value = me.name || '';
+        }
+        if (document.activeElement !== document.getElementById('pf-username')) {
+          document.getElementById('pf-username').value = me.username || '';
+        }
+        if (document.activeElement !== document.getElementById('pf-campus')) {
+          document.getElementById('pf-campus').value = me.campus || 'JKUAT (Juja)';
+        }
+        if (document.activeElement !== document.getElementById('pf-course')) {
+          document.getElementById('pf-course').value = me.course || '';
+        }
+        if (document.activeElement !== document.getElementById('pf-hostel')) {
+          document.getElementById('pf-hostel').value = me.hostel || '';
+        }
+        if (document.activeElement !== document.getElementById('pf-year')) {
+          document.getElementById('pf-year').value = me.year || '';
+        }
+        if (document.activeElement !== document.getElementById('pf-vibe')) {
+          document.getElementById('pf-vibe').value = me.vibe || '';
+        }
+        if (document.activeElement !== pfPicInput) {
+          pfPicInput.value = (me.pic && !me.pic.startsWith('data:')) ? me.pic : '';
+        }
+        if (document.activeElement !== document.getElementById('pf-bio')) {
+          document.getElementById('pf-bio').value = me.bio || '';
+        }
+
+        if (me.mode) {
+          applyTheme(me.mode);
+        }
+      }
+
+      async function bootstrapAll() {
+        const data = await apiGet('bootstrap', {});
+        if (data.csrfToken) state.csrfToken = data.csrfToken;
+        state.meId = data.meId || (data.me && data.me.id) || '';
+        state.me = data.me || null;
+        state.users = Array.isArray(data.users) ? data.users : [];
+        state.posts = Array.isArray(data.posts) ? data.posts : [];
+        state.stories = Array.isArray(data.stories) ? data.stories : [];
+        state.matches = Array.isArray(data.matches) ? data.matches : [];
+        state.notifs = Array.isArray(data.notifs) ? data.notifs : [];
+
+        syncMeUI();
+        renderStoriesStrip();
+        renderUsers();
+        renderFeed();
+        renderMessages();
+        renderNotifs();
+        updateTabBadges();
+      }
+
+      document.getElementById('refresh-now-btn').addEventListener('click', async () => {
+        try {
+          await bootstrapAll();
+          setBanner('Refreshed live campus data.', 'ok');
+        } catch (err) {
+          setBanner(err.message, 'err');
+        }
+      });
+
+      (async () => {
+        state.activeMatchId = null;
+        state.activePeerId = null;
+        state.messagesBadgeViewed = false;
+        state.notifsBadgeViewed = false;
+        showView('auth');
+
+        try {
+          await bootstrapAll();
+          switchTab('people');
+          if (state.meId && state.me) {
+            showView('app');
+            setBanner(`Authenticated session active as @${state.me.username}${isAdmin() ? ' (Administrator)' : ''}`, 'ok');
+          } else {
+            showView('auth');
+            setBanner('Sign in or create an account with a verified 6-digit code.', 'ok');
+          }
+        } catch (err) {
+          showView('auth');
+          setBanner(`Backend check: ${err.message}`, 'err');
+        }
+
+        setInterval(() => {
+          if (state.meId) {
+            bootstrapAll().catch(() => {});
+          }
+        }, 20000);
+      })();
+    })();
+  </script>
+</body>
+</html>
